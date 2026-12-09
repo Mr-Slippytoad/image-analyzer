@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mr-slippytoad.github.io/image-analyzer/sitemap.xml
+Sitemap: https://mr-slippytoad.github.io/-image-analyzer/sitemap.xml
