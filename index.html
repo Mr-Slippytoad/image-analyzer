@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Analyzer – Free Online Image Information &amp; Color Palette Tool</title>
+<meta name="description" content="Upload one image and instantly see its format, size, dimensions, aspect ratio, transparency, EXIF data and dominant colors. Free, fast and private: your image never leaves your device.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="canonical" href="https://mr-slippytoad.github.io/image-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image Analyzer – Free Online Image Information &amp; Color Palette Tool">
+<meta property="og:description" content="Upload one image and instantly see its format, size, dimensions, aspect ratio, transparency, EXIF data and dominant colors. Free, fast and private: your image never leaves your device.">
+<meta property="og:url" content="https://mr-slippytoad.github.io/image-analyzer/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23141414'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Analyzer","url":"https://mr-slippytoad.github.io/image-analyzer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":["en","fr","es","de"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Upload one image and instantly see its format, size, dimensions, aspect ratio, transparency, EXIF data and dominant colors. Free, fast and private: your image never leaves your device."}
+</script>
+</head>
+<body>
+<header class="wrap head">
+  <p class="brand">Image Analyzer</p>
+  <select id="lang" aria-label="Language">
+    <option value="en">English (US)</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+    <option value="de">Deutsch</option>
+  </select>
+</header>
+
+<main class="wrap">
+  <section id="intro" class="intro">
+    <h1 data-i18n="h1">Everything about your image, instantly.</h1>
+    <p class="lead" data-i18n="lead">Import one image to see its size, dimensions, format, camera data and main colors.</p>
+  </section>
+
+  <section id="drop" class="drop">
+    <p class="drop-title" data-i18n="dropT">Drop an image here</p>
+    <p class="drop-sub" data-i18n="dropS">JPG, PNG, WEBP, GIF or BMP · you can also paste (Ctrl/⌘ V)</p>
+    <button type="button" id="choose" class="btn primary" data-i18n="choose">Choose an image</button>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp" hidden>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <div class="actions">
+      <button type="button" id="replace" class="btn" data-i18n="rep">Replace image</button>
+      <button type="button" id="remove" class="btn" data-i18n="rem">Remove</button>
+      <button type="button" id="copyAll" class="btn primary" data-i18n="all">Copy all information</button>
+      <button type="button" id="download" class="btn" data-i18n="dl" hidden>Download report</button>
+    </div>
+    <figure class="frame"><img id="preview" alt=""></figure>
+    <div class="cols">
+      <section class="block"><h2 data-i18n="hInfo">Image information</h2><dl id="info"></dl></section>
+      <section class="block"><h2 data-i18n="hTech">Technical details</h2><dl id="tech"></dl></section>
+    </div>
+    <section class="block">
+      <h2 data-i18n="hExif">Camera data (EXIF)</h2>
+      <dl id="exif"></dl>
+      <p id="exifNone" class="none"></p>
+      <p id="gpsNote" class="note" hidden></p>
+    </section>
+    <section class="block">
+      <h2 data-i18n="hPal">Color palette</h2>
+      <button type="button" id="dominant" class="dominant"></button>
+      <ul id="palette" class="palette"></ul>
+      <p class="hint" data-i18n="hint">Tap a value to copy it.</p>
+    </section>
+  </section>
+
+  <p class="privacy" data-i18n="priv">Your images never leave your device.</p>
+
+  <section class="about">
+    <h2 data-i18n="aboutH">About this tool</h2>
+    <p data-i18n="a1">Image Analyzer is a free online tool that reads an image and shows its technical and visual details: file name, format, file size, dimensions, pixel count, aspect ratio, orientation, MIME type, transparency, last modified date, resolution in DPI and camera data (EXIF) when the file actually contains them.</p>
+    <p data-i18n="a2">It also extracts the dominant color and a palette of the five main colors, with the share of each and its HEX, RGB and HSL codes, ready to copy.</p>
+    <p data-i18n="a3">Everything runs locally in your browser. Nothing is uploaded, no account is needed and nothing is stored. Works on iPhone, Android and desktop.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<noscript><p class="wrap">Image Analyzer needs JavaScript to analyze your image locally in your browser.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
