@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Analyzer – Bildinformationen und Farbpalette online, kostenlos</title>
+<meta name="description" content="Lade ein Bild hoch und sieh sofort Format, Größe, Abmessungen, Seitenverhältnis, Transparenz, EXIF-Daten und dominante Farben. Kostenlos, schnell und privat: Dein Bild verlässt nie dein Gerät.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="canonical" href="https://mr-slippytoad.github.io/image-analyzer/de.html">
+<link rel="alternate" hreflang="en" href="https://mr-slippytoad.github.io/image-analyzer/">
+<link rel="alternate" hreflang="fr" href="https://mr-slippytoad.github.io/image-analyzer/fr.html">
+<link rel="alternate" hreflang="es" href="https://mr-slippytoad.github.io/image-analyzer/es.html">
+<link rel="alternate" hreflang="de" href="https://mr-slippytoad.github.io/image-analyzer/de.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-slippytoad.github.io/image-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image Analyzer – Bildinformationen und Farbpalette online, kostenlos">
+<meta property="og:description" content="Lade ein Bild hoch und sieh sofort Format, Größe, Abmessungen, Seitenverhältnis, Transparenz, EXIF-Daten und dominante Farben. Kostenlos, schnell und privat: Dein Bild verlässt nie dein Gerät.">
+<meta property="og:url" content="https://mr-slippytoad.github.io/image-analyzer/de.html">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="192x192" href="/image-analyzer/favicon.png">
+<link rel="apple-touch-icon" href="/image-analyzer/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Analyzer","url":"https://mr-slippytoad.github.io/image-analyzer/de.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Lade ein Bild hoch und sieh sofort Format, Größe, Abmessungen, Seitenverhältnis, Transparenz, EXIF-Daten und dominante Farben. Kostenlos, schnell und privat: Dein Bild verlässt nie dein Gerät."}
+</script>
+</head>
+<body>
+<header class="wrap head">
+  <p class="brand">Image Analyzer</p>
+  <select id="lang" aria-label="Sprache">
+    <option value="en">English (US)</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+    <option value="de" selected>Deutsch</option>
+  </select>
+</header>
+
+<main class="wrap">
+  <section id="intro" class="intro">
+    <h1 data-i18n="h1">Alles über dein Bild, sofort.</h1>
+    <p class="lead" data-i18n="lead">Importiere ein Bild und sieh Größe, Abmessungen, Format, Kameradaten und Hauptfarben.</p>
+  </section>
+
+  <section id="drop" class="drop">
+    <p class="drop-title" data-i18n="dropT">Bild hier ablegen</p>
+    <p class="drop-sub" data-i18n="dropS">JPG, PNG, WEBP, GIF oder BMP · Einfügen geht auch (Strg/⌘ V)</p>
+    <button type="button" id="choose" class="btn primary" data-i18n="choose">Bild auswählen</button>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp" hidden>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <div class="actions">
+      <button type="button" id="replace" class="btn" data-i18n="rep">Bild ersetzen</button>
+      <button type="button" id="remove" class="btn" data-i18n="rem">Entfernen</button>
+      <button type="button" id="copyAll" class="btn primary" data-i18n="all">Alle Informationen kopieren</button>
+      <button type="button" id="download" class="btn" data-i18n="dl" hidden>Bericht herunterladen</button>
+    </div>
+    <figure class="frame"><img id="preview" alt=""></figure>
+    <div class="cols">
+      <section class="block"><h2 data-i18n="hInfo">Bildinformationen</h2><dl id="info"></dl></section>
+      <section class="block"><h2 data-i18n="hTech">Technische Details</h2><dl id="tech"></dl></section>
+    </div>
+    <section class="block">
+      <h2 data-i18n="hExif">Kameradaten (EXIF)</h2>
+      <dl id="exif"></dl>
+      <p id="exifNone" class="none"></p>
+      <p id="gpsNote" class="note" hidden></p>
+    </section>
+    <section class="block">
+      <h2 data-i18n="hPal">Farbpalette</h2>
+      <button type="button" id="dominant" class="dominant"></button>
+      <ul id="palette" class="palette"></ul>
+      <p class="hint" data-i18n="hint">Tippe auf einen Wert, um ihn zu kopieren.</p>
+    </section>
+  </section>
+
+  <p class="privacy" data-i18n="priv">Deine Bilder verlassen nie dein Gerät.</p>
+
+  <section class="about">
+    <h2 data-i18n="aboutH">Über dieses Tool</h2>
+    <p data-i18n="a1">Image Analyzer ist ein kostenloses Online-Tool, das ein Bild liest und seine technischen und visuellen Details anzeigt: Dateiname, Format, Dateigröße, Abmessungen, Pixelanzahl, Seitenverhältnis, Ausrichtung, MIME-Typ, Transparenz, Änderungsdatum, Auflösung in DPI und Kameradaten (EXIF), sofern die Datei sie wirklich enthält.</p>
+    <p data-i18n="a2">Es ermittelt außerdem die dominante Farbe und eine Palette der fünf Hauptfarben mit ihrem Anteil sowie HEX-, RGB- und HSL-Codes zum Kopieren.</p>
+    <p data-i18n="a3">Alles läuft lokal in deinem Browser. Es wird nichts hochgeladen, kein Konto ist nötig und nichts wird gespeichert. Funktioniert auf iPhone, Android und Desktop.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<noscript><p class="wrap">Image Analyzer benötigt JavaScript, um dein Bild lokal in deinem Browser zu analysieren.</p></noscript>
+<script src="script.js"></script>
+<script>
+(function () {
+  var P = { en: '/image-analyzer/', fr: '/image-analyzer/fr.html', es: '/image-analyzer/es.html', de: '/image-analyzer/de.html' };
+  var s = document.getElementById('lang');
+  if (s) s.onchange = function () { if (P[this.value]) window.location.href = P[this.value]; };
+})();
+</script>
+</body>
+</html>

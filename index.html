@@ -8,23 +8,32 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FAFAF8">
 <link rel="canonical" href="https://mr-slippytoad.github.io/image-analyzer/">
+<link rel="alternate" hreflang="en" href="https://mr-slippytoad.github.io/image-analyzer/">
+<link rel="alternate" hreflang="fr" href="https://mr-slippytoad.github.io/image-analyzer/fr.html">
+<link rel="alternate" hreflang="es" href="https://mr-slippytoad.github.io/image-analyzer/es.html">
+<link rel="alternate" hreflang="de" href="https://mr-slippytoad.github.io/image-analyzer/de.html">
+<link rel="alternate" hreflang="x-default" href="https://mr-slippytoad.github.io/image-analyzer/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Image Analyzer – Free Online Image Information &amp; Color Palette Tool">
 <meta property="og:description" content="Upload one image and instantly see its format, size, dimensions, aspect ratio, transparency, EXIF data and dominant colors. Free, fast and private: your image never leaves your device.">
-  <meta property="og:url" content="https://mr-slippytoad.github.io/image-analyzer/">
+<meta property="og:url" content="https://mr-slippytoad.github.io/image-analyzer/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="192x192" href="/image-analyzer/favicon.png">
 <link rel="apple-touch-icon" href="/image-analyzer/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Image Analyzer","url":"https://mr-slippytoad.github.io/image-analyzer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":["en","fr","es","de"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Upload one image and instantly see its format, size, dimensions, aspect ratio, transparency, EXIF data and dominant colors. Free, fast and private: your image never leaves your device."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Analyzer","url":"https://mr-slippytoad.github.io/image-analyzer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Upload one image and instantly see its format, size, dimensions, aspect ratio, transparency, EXIF data and dominant colors. Free, fast and private: your image never leaves your device."}
 </script>
 </head>
 <body>
 <header class="wrap head">
   <p class="brand">Image Analyzer</p>
   <select id="lang" aria-label="Language">
-    <option value="en">English (US)</option>
+    <option value="en" selected>English (US)</option>
     <option value="fr">Français</option>
     <option value="es">Español</option>
     <option value="de">Deutsch</option>
@@ -84,5 +93,12 @@
 <div id="toast" class="toast" role="status"></div>
 <noscript><p class="wrap">Image Analyzer needs JavaScript to analyze your image locally in your browser.</p></noscript>
 <script src="script.js"></script>
+<script>
+(function () {
+  var P = { en: '/image-analyzer/', fr: '/image-analyzer/fr.html', es: '/image-analyzer/es.html', de: '/image-analyzer/de.html' };
+  var s = document.getElementById('lang');
+  if (s) s.onchange = function () { if (P[this.value]) window.location.href = P[this.value]; };
+})();
+</script>
 </body>
 </html>
