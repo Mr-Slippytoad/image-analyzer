@@ -109,9 +109,8 @@
   };
 
   var lang = 'en', st = null, errKey = '', report = '', toastTimer = null, token = 0, dlApi = null;
-  var nav = ((navigator.language || 'en') + '').slice(0, 2);
-  if (T[nav]) lang = nav;
-  try { var saved = localStorage.getItem('ia-lang'); if (T[saved]) lang = saved; } catch (e) {}
+    var pageLang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2);
+  if (T[pageLang]) lang = pageLang;
 
   function t(k) { return T[lang][k]; }
   function num(n, o) { return n.toLocaleString(LOC[lang], o); }
